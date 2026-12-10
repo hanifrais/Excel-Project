@@ -132,7 +132,12 @@ S('Scenarios & sensitivity','se','Sensitivity analysis','Which assumptions move 
 return story('Cost of goods sold and WACC dominate; terminal growth matters least',`Around the base value of IDR ${f(b)}, moving the COGS ratio from 81.9% to 80% adds IDR ${f(o.rows[3][3]-b)}, while moving it to 83% removes IDR ${f(b-o.rows[1][3])}. A 1 pp rise in WACC costs IDR ${f(b-d.rows[3][3])}, and a 0.5 pp change in terminal growth moves value by about IDR ${f((d.rows[2][4]-d.rows[2][2])/2)}. The grid spans IDR ${f(Math.min(...o.rows.flatMap(r=>r.slice(1))))} to ${f(Math.max(...o.rows.flatMap(r=>r.slice(1))))} per share.`)
 +cards([['Base value / share','IDR '+f(b),'WACC 12%, g 3%, growth 7%, COGS 81.9%'],['COGS +/- (83% / 80%)',`${f(t[3][1]-b)} / +${f(t[3][2]-b)}`,'IDR per share','dn'],['WACC +/- (13% / 11%)',`${f(t[0][1]-b)} / +${f(t[0][2]-b)}`,'IDR per share'],['Growth +/- (5% / 9%)',`${f(t[2][1]-b)} / +${f(t[2][2]-b)}`,'IDR per share']])
 +grid(pan('Tornado: change in value per share vs base','IDR per share, grid points as labelled','c1'),`<div class="panel"><h3>DCF: WACC vs terminal growth</h3><p>IDR per share. Deeper red is higher value; outlined cell is base</p>${heat(d.rows,d.g,x=>pc(x,0),x=>pc(x),2,2)}</div>`)
-+`<div class="panel"><h3>Operating: COGS ratio vs revenue growth</h3><p>IDR per share. Deeper red is higher value; outlined cell is base</p>${heat(o.rows,o.g,x=>pc(x),x=>pc(x,0),2,2)}</div>`},()=>{const t=D._t,b=D._b;mk('c1','bar',t.map(x=>x[0]),[{label:'Lower case',data:t.map(x=>+(x[1]-b).toFixed(0)),c:BLK,flat:1},{label:'Higher case',data:t.map(x=>+(x[2]-b).toFixed(0)),flat:1}],{x:{indexAxis:'y'}})});
++`<div class="panel"><h3>Operating: COGS ratio vs revenue growth</h3><p>IDR per share. Deeper red is higher value; outlined cell is base</p>${heat(o.rows,o.g,x=>pc(x),x=>pc(x,0),2,2)}</div>`+`<div style="margin-top:18px;padding-top:10px;text-align:left;font-size:11px;font-weight:400;line-height:1.8;color:#888;">
+    <div>Prepared by Muhammad Hanif Rais</div>
+    <div>Open to relevant finance opportunities</div>
+    <div>LinkedIn ↗</div>
+    <div>hanifrais.work@gmail.com</div>
+</div>`},()=>{const t=D._t,b=D._b;mk('c1','bar',t.map(x=>x[0]),[{label:'Lower case',data:t.map(x=>+(x[1]-b).toFixed(0)),c:BLK,flat:1},{label:'Higher case',data:t.map(x=>+(x[2]-b).toFixed(0)),flat:1}],{x:{indexAxis:'y'}})});
 
 const nav=$('#nav'),body=$('#body');let lg='';
 SECS.forEach((s,i)=>{CUR=s.id;if(s.grp!=lg){lg=s.grp;nav.insertAdjacentHTML('beforeend',`<div class="grp">${lg}</div>`)}nav.insertAdjacentHTML('beforeend',`<button data-s="${s.id}" class="${i?'':'on'}">${s.t}</button>`);body.insertAdjacentHTML('beforeend',`<section class="sec ${i?'':'on'}" id="${s.id}"><h2>${s.t}</h2><p class="sub">${s.sub}</p>${s.fn()}</section>`)});
