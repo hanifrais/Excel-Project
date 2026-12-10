@@ -138,7 +138,21 @@ return story('Cost of goods sold and WACC dominate; terminal growth matters leas
     <div>LinkedIn ↗</div>
     <div>hanifrais.work@gmail.com
 </div>`},()=>{const t=D._t,b=D._b;mk('c1','bar',t.map(x=>x[0]),[{label:'Lower case',data:t.map(x=>+(x[1]-b).toFixed(0)),c:BLK,flat:1},{label:'Higher case',data:t.map(x=>+(x[2]-b).toFixed(0)),flat:1}],{x:{indexAxis:'y'}})});
-
+const footer = `
+<div style="
+    font-size: 11px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.8;
+    color: #888;
+    text-align: left;
+    margin-top: 6px;
+">
+    <div>Prepared by Muhammad Hanif Rais</div>
+    <div>Open to relevant finance opportunities</div>
+    <div>LinkedIn ↗</div>
+    <div>hanifrais.work@gmail.com</div>
+</div>`;
 const nav=$('#nav'),body=$('#body');let lg='';
 SECS.forEach((s,i)=>{CUR=s.id;if(s.grp!=lg){lg=s.grp;nav.insertAdjacentHTML('beforeend',`<div class="grp">${lg}</div>`)}nav.insertAdjacentHTML('beforeend',`<button data-s="${s.id}" class="${i?'':'on'}">${s.t}</button>`);body.insertAdjacentHTML('beforeend',`<section class="sec ${i?'':'on'}" id="${s.id}"><h2>${s.t}</h2><p class="sub">${s.sub}</p>${s.fn()}</section>`)});
 Chart.defaults.font.family='Archivo,Arial';const cs=getComputedStyle(document.documentElement);Chart.defaults.color=cs.getPropertyValue('--mute').trim();Chart.defaults.borderColor=cs.getPropertyValue('--line').trim();
